@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="EuroStay" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>EuroStay 90/180</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">PERSONAL TRAVEL TRACKER</div>
+        <h1>EuroStay 90/180</h1>
+        <p>Schengen rolling 90/180 plus country-specific bilateral planning.</p>
+      </div>
+      <span class="badge">US passport</span>
+    </header>
+
+    <section class="card stats-card">
+      <div>
+        <div class="label">Schengen</div>
+        <div class="metric"><span id="usedDays">0</span> / 90</div>
+        <div id="remainingText" class="muted">90 days remaining</div>
+      </div>
+      <div id="statusDot" class="status ok">✓</div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Trip planner</h2>
+      </div>
+      <div class="grid2">
+        <label>Country
+          <select id="planCountry"></select>
+        </label>
+        <label>Country code
+          <input id="planCode" value="DK" maxlength="2" />
+        </label>
+        <label>Entry
+          <input id="planEntry" type="date" />
+        </label>
+        <label>Exit
+          <input id="planExit" type="date" />
+        </label>
+      </div>
+      <button id="checkTrip" class="primary">Can I take this trip?</button>
+      <div id="planResult" class="result hidden"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Add trip</h2>
+      </div>
+      <div class="grid2">
+        <label>Country
+          <select id="tripCountry"></select>
+        </label>
+        <label>Country code
+          <input id="tripCode" value="DK" maxlength="2" />
+        </label>
+        <label>Entry
+          <input id="tripEntry" type="date" />
+        </label>
+        <label>Exit
+          <input id="tripExit" type="date" />
+        </label>
+      </div>
+      <button id="saveTrip" class="secondary">Save trip</button>
+      <p id="tripError" class="error hidden"></p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Travel history</h2>
+        <button id="clearTrips" class="text-btn">Clear all</button>
+      </div>
+      <div id="tripList" class="list"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Bilateral agreements</h2>
+      </div>
+      <div id="rulesList" class="list"></div>
+      <p class="footnote">Planning guidance only. Bilateral arrangements can have country-specific conditions and should be confirmed with the destination country's current immigration authority before relying on them.</p>
+    </section>
+
+    <section class="card install-card">
+      <h2>Add to your iPhone Home Screen</h2>
+      <p>Open this page in Safari, tap <strong>Share</strong>, then choose <strong>Add to Home Screen</strong>. EuroStay will then launch like an app.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
